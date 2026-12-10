@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T18:05:00Z",
+  "title": "Design System: MerchFlow · 品效工坊",
+  "extensions": {
+    "colorMeta": {
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Mineral Paper",
+        "canonical": "#faf9f6",
+        "tonalRamp": ["#242320", "#45433d", "#6c6960", "#959187", "#bdb9ae", "#dedbd2", "#f0eee8", "#faf9f6"]
+      },
+      "pure-sheet": {
+        "role": "neutral",
+        "displayName": "Pure Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#262626", "#4a4a4a", "#707070", "#969696", "#bdbdbd", "#dedede", "#f2f2f2", "#ffffff"]
+      },
+      "warm-stone": {
+        "role": "neutral",
+        "displayName": "Warm Stone Well",
+        "canonical": "#f3f1ec",
+        "tonalRamp": ["#262420", "#47443d", "#6d695f", "#949084", "#bab6aa", "#d8d4ca", "#eae7df", "#f3f1ec"]
+      },
+      "charcoal-ink": {
+        "role": "primary",
+        "displayName": "Charcoal Ink",
+        "canonical": "#1a1917",
+        "tonalRamp": ["#0f0e0d", "#1a1917", "#302e2a", "#4e4b45", "#69655d", "#969188", "#c9c4bc", "#f3f1ec"]
+      },
+      "terracotta-accent": {
+        "role": "primary",
+        "displayName": "Terracotta Accent",
+        "canonical": "#b04929",
+        "tonalRamp": ["#45190c", "#6e2a15", "#963c20", "#b04929", "#c96647", "#df9178", "#f3c7b9", "#fdf2ee"]
+      },
+      "emerald-ok": {
+        "role": "secondary",
+        "displayName": "Proof Emerald",
+        "canonical": "#16794f",
+        "tonalRamp": ["#092f1e", "#0e4b31", "#16794f", "#249967", "#48b686", "#80d0ac", "#bee8d5", "#eef9f3"]
+      },
+      "crimson-danger": {
+        "role": "secondary",
+        "displayName": "Proofreader Crimson",
+        "canonical": "#c0362c",
+        "tonalRamp": ["#4a120e", "#761e17", "#9f2920", "#c0362c", "#d85d54", "#ea9089", "#f7c7c3", "#fef2f1"]
+      },
+      "amber-warn": {
+        "role": "secondary",
+        "displayName": "Review Amber",
+        "canonical": "#9f5408",
+        "tonalRamp": ["#3d1e02", "#673504", "#8a4807", "#9f5408", "#c47422", "#df9d59", "#f3cd9f", "#fef8ec"]
+      },
+      "slate-info": {
+        "role": "secondary",
+        "displayName": "Pipeline Slate",
+        "canonical": "#225582",
+        "tonalRamp": ["#0c2135", "#153757", "#225582", "#3572a7", "#5c94c4", "#8db8dd", "#c3dcf1", "#f1f6fb"]
+      },
+      "xhs-ink": {
+        "role": "tertiary",
+        "displayName": "Xiaohongshu Rose",
+        "canonical": "#b5283d",
+        "tonalRamp": ["#450c15", "#701624", "#982032", "#b5283d", "#d14e61", "#e58492", "#f6c1c9", "#fff5f6"]
+      },
+      "tb-ink": {
+        "role": "tertiary",
+        "displayName": "Taobao Persimmon",
+        "canonical": "#ab440d",
+        "tonalRamp": ["#421803", "#6d2906", "#91380a", "#ab440d", "#ca642e", "#e29166", "#f4c8af", "#fff7f0"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero Composer headline and Metrics KPI figures." },
+      "display-editorial": { "displayName": "Editorial Display", "purpose": "WeChat Official Account preview article titles." },
+      "headline": { "displayName": "Headline", "purpose": "Knowledge Base, Metrics view headers, and Xiaohongshu cover titles." },
+      "title": { "displayName": "Title", "purpose": "Slide drawer titles, Xiaohongshu note titles, and Taobao PDP titles." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "Brief card titles, token sheet headers, and seamless composer text." },
+      "body": { "displayName": "Body", "purpose": "Form fields, document ledger copy, and platform preview paragraphs." },
+      "body-editorial": { "displayName": "Editorial Body", "purpose": "Long-form serif prose inside WeChat previews." },
+      "label": { "displayName": "Label", "purpose": "Navigation pills, status pills, category badges, and form labels." },
+      "mono": { "displayName": "Tabular Mono", "purpose": "Token counts, CNY costs, latency readouts, and audit scores." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 1px 2px rgba(26, 25, 23, 0.04)", "purpose": "Active segmented-pill thumbs and toggle switch knob." },
+      { "name": "shadow-card", "value": "0 2px 14px rgba(26, 25, 23, 0.05), 0 1px 2px rgba(26, 25, 23, 0.03)", "purpose": "Floating Artifact sheet, HITL bar, search well, and toasts." },
+      { "name": "shadow-float", "value": "0 14px 40px -10px rgba(26, 25, 23, 0.11), 0 2px 8px rgba(26, 25, 23, 0.04)", "purpose": "Centered Hero Composer box and History popover." },
+      { "name": "shadow-drawer", "value": "-12px 0 36px -8px rgba(26, 25, 23, 0.14)", "purpose": "Right-anchored SlideDrawer overlay." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Standard deceleration curve for interactive states." },
+      { "name": "dur-fast", "value": "150ms", "purpose": "Hover, focus ring, border, and toggle transitions." },
+      { "name": "dur-base", "value": "220ms", "purpose": "Surface and layout state transitions." }
+    ],
+    "breakpoints": [
+      { "name": "split-collapse", "value": "980px" },
+      { "name": "ledger-2col", "value": "820px" },
+      { "name": "header-wrap", "value": "720px" },
+      { "name": "compact-pane", "value": "640px" },
+      { "name": "ledger-1col", "value": "500px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary commit pill in deep charcoal ink for task launch, approval, and saving.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-primary\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>审核通过并导出</span></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--btn-ink, #1a1917); font-family: var(--font-sans, sans-serif); font-size: var(--text-sm, 0.8125rem); font-weight: 550; line-height: 1; cursor: pointer; white-space: nowrap; transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 100ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-primary { background: var(--btn-ink, #1a1917); border-color: var(--btn-ink, #1a1917); color: var(--on-ink, #faf9f6); } .ds-btn-primary:hover { background: var(--btn-ink-hover, #302e2a); border-color: var(--btn-ink-hover, #302e2a); } .ds-btn-primary:active { background: var(--btn-ink-active, #0f0e0d); transform: translateY(1px); } .ds-btn:focus-visible { outline: none; box-shadow: var(--focus-ring, 0 0 0 2px #ffffff, 0 0 0 4px #b04929); }"
+    },
+    {
+      "name": "Secondary Pill Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default outlined pill button for single-platform reruns, copy actions, and secondary tools.",
+      "html": "<button type=\"button\" class=\"ds-btn-sec\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"/><path d=\"M16 16h5v5\"/></svg><span>仅重跑小红书</span></button>",
+      "css": ".ds-btn-sec { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border-strong, rgba(26, 25, 23, 0.16)); background: var(--surface, #ffffff); color: var(--ink, #1a1917); font-family: var(--font-sans, sans-serif); font-size: var(--text-sm, 0.8125rem); font-weight: 550; line-height: 1; cursor: pointer; transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 100ms; } .ds-btn-sec:hover { background: var(--surface-hover, #ece9e2); border-color: var(--ink-muted, #69655d); } .ds-btn-sec:active { transform: translateY(1px); } .ds-btn-sec:focus-visible { outline: none; box-shadow: var(--focus-ring, 0 0 0 2px #ffffff, 0 0 0 4px #b04929); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "10px rounded field with warm-ink stroke and terracotta focus halo.",
+      "html": "<input type=\"text\" class=\"ds-field-input\" value=\"2026 美妆类目小红书合规指南\" placeholder=\"输入文档标题…\" />",
+      "css": ".ds-field-input { width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--border-strong, rgba(26, 25, 23, 0.16)); border-radius: var(--radius-md, 10px); background: var(--surface, #ffffff); color: var(--ink, #1a1917); font-family: var(--font-sans, sans-serif); font-size: var(--text-base, 0.875rem); line-height: 1.55; transition: border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-field-input::placeholder { color: var(--ink-placeholder, #736e66); } .ds-field-input:hover { border-color: var(--ink-muted, #69655d); } .ds-field-input:focus { outline: none; border-color: var(--accent, #b04929); box-shadow: 0 0 0 3px var(--accent-soft, #fdf2ee); }"
+    },
+    {
+      "name": "Header Segmented Switcher",
+      "kind": "nav",
+      "description": "Floating topbar 3-pill view switcher with stone track and elevated white active thumb.",
+      "html": "<nav class=\"ds-topbar-nav\" aria-label=\"主视图切换\"><button type=\"button\" class=\"ds-nav-pill is-active\">创作台</button><button type=\"button\" class=\"ds-nav-pill\">知识库</button><button type=\"button\" class=\"ds-nav-pill\">效能</button></nav>",
+      "css": ".ds-topbar-nav { display: inline-flex; align-items: center; padding: 3px; border-radius: var(--radius-pill, 999px); background: var(--surface-subtle, #f3f1ec); border: 1px solid var(--border, rgba(26, 25, 23, 0.09)); } .ds-nav-pill { border: none; background: transparent; color: var(--ink-muted, #69655d); font-family: var(--font-sans, sans-serif); font-size: var(--text-xs, 0.75rem); font-weight: 600; padding: 5px 14px; border-radius: var(--radius-pill, 999px); cursor: pointer; transition: all var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-pill:hover { color: var(--ink, #1a1917); } .ds-nav-pill.is-active { background: var(--surface, #ffffff); color: var(--ink, #1a1917); box-shadow: var(--shadow-sm, 0 1px 2px rgba(26, 25, 23, 0.04)); } .ds-nav-pill:focus-visible { outline: none; box-shadow: var(--focus-ring, 0 0 0 2px #ffffff, 0 0 0 4px #b04929); }"
+    },
+    {
+      "name": "Platform Selection Chip",
+      "kind": "chip",
+      "description": "Selectable Composer target-platform pill highlighting active selection in soft terracotta.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-plat-chip is-selected\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>小红书</span></button><button type=\"button\" class=\"ds-plat-chip\"><span>淘宝详情</span></button></div>",
+      "css": ".ds-chip-row { display: inline-flex; gap: 6px; } .ds-plat-chip { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 11px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--border, rgba(26, 25, 23, 0.09)); background: var(--surface-subtle, #f3f1ec); color: var(--ink-secondary, #4e4b45); font-family: var(--font-sans, sans-serif); font-size: var(--text-xs, 0.75rem); font-weight: 550; cursor: pointer; transition: all var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-plat-chip:hover { border-color: var(--border-strong, rgba(26, 25, 23, 0.16)); } .ds-plat-chip.is-selected { background: var(--accent-soft, #fdf2ee); border-color: var(--accent-border, rgba(176, 73, 41, 0.28)); color: var(--accent-hover, #963c20); font-weight: 650; } .ds-plat-chip:focus-visible { outline: none; box-shadow: var(--focus-ring, 0 0 0 2px #ffffff, 0 0 0 4px #b04929); }"
+    },
+    {
+      "name": "Status & Proof Pills",
+      "kind": "chip",
+      "refersTo": "status-pill-completed",
+      "description": "Semantic pill badges mapping LangGraph task states and compliance proof statuses.",
+      "html": "<div class=\"ds-pill-row\"><span class=\"ds-status-pill is-running\">运行中</span><span class=\"ds-status-pill is-waiting\">待定稿</span><span class=\"ds-status-pill is-ok\">已归档</span><span class=\"ds-status-pill is-danger\">第0轮拦截</span></div>",
+      "css": ".ds-pill-row { display: inline-flex; flex-wrap: wrap; gap: 6px; } .ds-status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--radius-pill, 999px); font-family: var(--font-sans, sans-serif); font-size: var(--text-xs, 0.75rem); font-weight: 600; line-height: 1.25; border: 1px solid var(--border, rgba(26, 25, 23, 0.09)); } .ds-status-pill.is-running { background: var(--info-bg, #f1f6fb); border-color: var(--info-border, rgba(34, 85, 130, 0.22)); color: var(--info, #225582); } .ds-status-pill.is-waiting { background: var(--warn-bg, #fef8ec); border-color: var(--warn-border, rgba(159, 84, 8, 0.24)); color: var(--warn, #9f5408); } .ds-status-pill.is-ok { background: var(--ok-bg, #eef9f3); border-color: var(--ok-border, rgba(22, 121, 79, 0.22)); color: var(--ok, #16794f); } .ds-status-pill.is-danger { background: var(--danger-bg, #fef2f1); border-color: var(--danger-border, rgba(192, 54, 44, 0.22)); color: var(--danger, #c0362c); }"
+    },
+    {
+      "name": "Task Brief Receipt Card",
+      "kind": "card",
+      "description": "Warm-stone inset card holding task title, status pill, tags, and tabular telemetry receipt.",
+      "html": "<div class=\"ds-brief-card\"><div class=\"ds-brief-top\"><h3 class=\"ds-brief-title\">玻尿酸修护精华 · 全平台种草</h3><span class=\"ds-brief-pill\">待定稿</span></div><div class=\"ds-brief-receipt\"><span>2,840 tok</span><span>·</span><span>¥0.0142</span><span>·</span><span class=\"is-saved\">缓存省 920</span><span>·</span><span>自修正 1 轮</span></div></div>",
+      "css": ".ds-brief-card { background: var(--surface-subtle, #f3f1ec); border: 1px solid var(--border, rgba(26, 25, 23, 0.09)); border-radius: var(--radius-lg, 16px); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; max-width: 420px; } .ds-brief-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; } .ds-brief-title { margin: 0; font-family: var(--font-sans, sans-serif); font-size: var(--text-md, 0.9375rem); font-weight: 650; color: var(--ink, #1a1917); line-height: 1.35; } .ds-brief-pill { padding: 3px 9px; border-radius: var(--radius-pill, 999px); font-size: var(--text-xs, 0.75rem); font-weight: 600; background: var(--warn-bg, #fef8ec); border: 1px solid var(--warn-border, rgba(159, 84, 8, 0.24)); color: var(--warn, #9f5408); white-space: nowrap; } .ds-brief-receipt { padding-top: 8px; border-top: 1px solid var(--border, rgba(26, 25, 23, 0.09)); display: flex; flex-wrap: wrap; gap: 7px; font-family: var(--font-mono, monospace); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink-muted, #69655d); } .ds-brief-receipt .is-saved { color: var(--ok, #16794f); font-weight: 650; }"
+    },
+    {
+      "name": "Compliance Self-Correction Loop",
+      "kind": "custom",
+      "description": "Signature narrative pair showing round-0 Advertising Law rejection followed by round-1 pass.",
+      "html": "<div class=\"ds-audit-stack\"><div class=\"ds-audit-alert\"><div class=\"ds-alert-head\"><span>第 0 轮合规自检拦截</span><span class=\"ds-mono\">评分 62/100 · 1 项违规</span></div><div class=\"ds-alert-msg\"><strong>[小红书]</strong> 禁用极限词「最有效」与医疗宣称「根治敏感」</div></div><div class=\"ds-audit-pass\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m9 12 2 2 4-4\"/></svg><span>第 1 轮自修正完成 · 评分 <strong class=\"ds-mono\">96/100</strong>（0 项违规）</span></div></div>",
+      "css": ".ds-audit-stack { display: flex; flex-direction: column; gap: 8px; max-width: 440px; font-family: var(--font-sans, sans-serif); } .ds-audit-alert { padding: 11px 13px; border-radius: var(--radius-md, 10px); background: var(--danger-bg, #fef2f1); border: 1px solid var(--danger-border, rgba(192, 54, 44, 0.22)); color: var(--danger, #c0362c); display: flex; flex-direction: column; gap: 6px; font-size: var(--text-xs, 0.75rem); } .ds-alert-head { display: flex; justify-content: space-between; font-weight: 650; } .ds-alert-msg { line-height: 1.55; } .ds-audit-pass { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: var(--radius-md, 10px); background: var(--ok-bg, #eef9f3); border: 1px solid var(--ok-border, rgba(22, 121, 79, 0.22)); color: var(--ok, #16794f); font-size: var(--text-xs, 0.75rem); font-weight: 550; } .ds-mono { font-family: var(--font-mono, monospace); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Artifact Sheet Header & Xiaohongshu Card",
+      "kind": "card",
+      "refersTo": "artifact-sheet",
+      "description": "Floating white Artifact canvas pairing terracotta-underlined platform tabs with tinted preview cards.",
+      "html": "<div class=\"ds-artifact-sheet\"><div class=\"ds-artifact-bar\"><div class=\"ds-plat-tabs\"><button type=\"button\" class=\"ds-plat-tab is-active\">小红书</button><button type=\"button\" class=\"ds-plat-tab\">淘宝详情</button><button type=\"button\" class=\"ds-plat-tab\">公众号</button></div><span class=\"ds-score-pill\">96/100 合规</span></div><div class=\"ds-xhs-cover\"><div class=\"ds-xhs-meta\"><span class=\"ds-xhs-cat\">护肤精华</span><span class=\"ds-xhs-price\">¥268</span></div><div class=\"ds-xhs-title\">换季泛红救星？这瓶温和补水精华我空瓶了三次</div></div></div>",
+      "css": ".ds-artifact-sheet { background: var(--surface, #ffffff); border: 1px solid var(--border, rgba(26, 25, 23, 0.09)); border-radius: var(--radius-xl, 20px); box-shadow: var(--shadow-card, 0 2px 14px rgba(26, 25, 23, 0.05)); overflow: hidden; max-width: 480px; font-family: var(--font-sans, sans-serif); } .ds-artifact-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; min-height: 52px; border-bottom: 1px solid var(--border, rgba(26, 25, 23, 0.09)); } .ds-plat-tabs { display: flex; gap: 18px; } .ds-plat-tab { position: relative; border: none; background: transparent; padding: 15px 2px; font-size: var(--text-sm, 0.8125rem); font-weight: 600; color: var(--ink-muted, #69655d); cursor: pointer; } .ds-plat-tab:hover, .ds-plat-tab.is-active { color: var(--ink, #1a1917); } .ds-plat-tab.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent, #b04929); border-radius: 2px; } .ds-score-pill { font-family: var(--font-mono, monospace); font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 650; padding: 3px 9px; border-radius: var(--radius-pill, 999px); background: var(--ok-bg, #eef9f3); color: var(--ok, #16794f); } .ds-xhs-cover { margin: 16px 20px; padding: 18px 20px; border-radius: var(--radius-lg, 16px); background: var(--xhs-tint, #fff5f6); border: 1px solid var(--xhs-border, rgba(181, 40, 61, 0.18)); display: flex; flex-direction: column; gap: 8px; } .ds-xhs-meta { display: flex; justify-content: space-between; font-size: var(--text-xs, 0.75rem); } .ds-xhs-cat { font-weight: 650; color: var(--xhs-ink, #b5283d); } .ds-xhs-price { font-family: var(--font-mono, monospace); font-weight: 700; color: var(--ink, #1a1917); } .ds-xhs-title { font-size: var(--text-lg, 1.0625rem); font-weight: 700; color: var(--ink, #1a1917); line-height: 1.35; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editorial Proofing Desk",
+    "overview": "MerchFlow（品效工坊）is a warm mineral-paper AI Artifacts studio built for e-commerce copywriting and Chinese Advertising Law self-correction. Instead of multi-column B2B admin chrome or heavy navigation rails, the interface behaves like a sunlit proofing desk: a single translucent top strip floats above either a centered, distraction-free Hero Composer or a 43%/57% split workspace that pairs the agent's live reasoning and violation-rewrite loop on the left with an authentic, editable publishing sheet on the right.\n\nDepth is kept calm and tactile. Surfaces are defined by warm tonal shifts—mineral paper (`#faf9f6`), stone inset wells (`#f3f1ec`), and crisp white Artifact sheets (`#ffffff`)—edged with `1px` warm-charcoal hairlines and reserved soft shadows for floating composers, drawers, and active sheets. Interactive authority sits in deep charcoal (`#1a1917`), while a tuned terracotta accent (`#b04929`) highlights focus rings, selected modes, and active platform tabs without competing with proofread badges.",
+    "keyCharacteristics": [
+      "Zero-sidebar single-header studio shell with a centered Hero Composer entry and a 43%/57% Artifacts split workspace.",
+      "Warm mineral-paper ground (`#faf9f6`) paired with crisp white floating sheets (`#ffffff`) and stone inset wells (`#f3f1ec`).",
+      "Dual-action ink hierarchy: deep charcoal (`#1a1917`) owns primary commits while WCAG-AA terracotta (`#b04929`) marks focus, selection, and active tabs.",
+      "Distinct typography triad: clean CJK/Latin sans for workspace chrome, editorial serif inside WeChat previews, and tabular monospace for tokens, latency, and CNY cost receipts.",
+      "High-legibility semantic proofing states (`#16794f` pass, `#c0362c` violation, `#9f5408` waiting review, `#225582` running) plus subtle platform-tinted preview canvases."
+    ],
+    "rules": [
+      {
+        "name": "The Rare Terracotta Rule",
+        "body": "Reserve `#b04929` and `#fdf2ee` for active focus states, selected chips, active tab underlines, and text links; never use terracotta for bulk fills or static cards so compliance greens, ambers, and crimsons remain immediately readable.",
+        "section": "colors"
+      },
+      {
+        "name": "The Triple-Voice Typography Rule",
+        "body": "Workspace controls stay in sans, numerical telemetry (`tok`, `ms`, `¥`, scores) always carries `.mono` + `.tabular-nums`, and serif appears strictly inside WeChat editorial article previews—never in buttons, headers, or metrics tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Canvas Artifacts Rule",
+        "body": "Keep global navigation in the single `56px` translucent header and dedicate the full viewport below it to either the centered Composer or the 43%/57% Narrative-and-Artifact split—never introduce persistent sidebars or multi-panel admin dashboards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Warm Paper & Hairline Rule",
+        "body": "Resting cards, timeline steps, and ledger rows stay flat on `#ffffff` or `#f3f1ec` bounded by `1px` warm-ink hairlines; apply elevation shadows only to floating composers, primary artifact sheets, popovers, toasts, and drawers.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-Control / Rounded-Sheet Contrast Rule",
+        "body": "Action controls and status chips use `999px` full-pill geometry while content frames and text fields step cleanly across `6px`, `10px`, `16px`, and `20px`—avoid sharp `0px` corners or mixing square buttons with pill chips.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep the viewport free of persistent left/right sidebars; place task history in the header popover and secondary tools in the top segmented pill switcher.",
+      "Do pair `font-family: var(--font-mono)` with `font-variant-numeric: tabular-nums` on every token count, latency, audit score, and CNY cost readout.",
+      "Do keep `#b04929` terracotta rare—use it for focus halos, active underlines, selected chips, and links while leaving primary commits in `#1a1917` charcoal.",
+      "Do maintain the 150ms `cubic-bezier(0.16, 1, 0.3, 1)` ease-out curve and honor `prefers-reduced-motion: reduce`.",
+      "Do use inline 24x24 stroke SVGs (`AppIcon`, `1.75` stroke width) rather than icon fonts or third-party UI component packs."
+    ],
+    "donts": [
+      "Don't introduce Element Plus, multi-level sidebar drawers, or decorative KPI card walls above the fold.",
+      "Don't apply heavy drop shadows to resting list items, timeline steps, or table rows; use `1px` warm-ink hairlines (`rgba(26, 25, 23, 0.09)`) instead.",
+      "Don't use `#c45735` or low-contrast warm oranges for body-sized text or buttons on `#faf9f6`/`#ffffff`; keep interactive terracotta at `#b04929` or `#963c20` for AA legibility.",
+      "Don't place kickers or eyebrows above `.brief-title`, `.hero-title`, or page headings.",
+      "Don't mix sharp square (`0px`) buttons with the pill-button / rounded-sheet vocabulary."
+    ]
+  }
+}

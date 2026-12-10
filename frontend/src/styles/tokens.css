@@ -1,0 +1,97 @@
+:root {
+  /* Warm Mineral-Paper Palette */
+  --bg: #faf9f6;
+  --bg-glass: rgba(250, 249, 246, 0.86);
+  --surface: #ffffff;
+  --surface-subtle: #f3f1ec;
+  --surface-hover: #ece9e2;
+
+  /* Hairline Borders */
+  --border: rgba(26, 25, 23, 0.09);
+  --border-strong: rgba(26, 25, 23, 0.16);
+
+  /* Ink Hierarchy (WCAG AA >= 4.5:1 on --bg and --surface) */
+  --ink: #1a1917;
+  --ink-secondary: #4e4b45;
+  --ink-muted: #69655d;
+  --ink-placeholder: #736e66;
+
+  /* Primary Charcoal Ink Action */
+  --btn-ink: #1a1917;
+  --btn-ink-hover: #302e2a;
+  --btn-ink-active: #0f0e0d;
+  --on-ink: #faf9f6;
+
+  /* Warm Terracotta Accent (>= 4.5:1 on --surface and --bg) */
+  --accent: #b04929;
+  --accent-hover: #963c20;
+  --accent-soft: #fdf2ee;
+  --accent-border: rgba(176, 73, 41, 0.28);
+
+  /* Semantic Proof States */
+  --ok: #16794f;
+  --ok-bg: #eef9f3;
+  --ok-border: rgba(22, 121, 79, 0.22);
+
+  --danger: #c0362c;
+  --danger-hover: #9f2920;
+  --danger-bg: #fef2f1;
+  --danger-border: rgba(192, 54, 44, 0.22);
+
+  --warn: #9f5408;
+  --warn-bg: #fef8ec;
+  --warn-border: rgba(159, 84, 8, 0.24);
+
+  --info: #225582;
+  --info-bg: #f1f6fb;
+  --info-border: rgba(34, 85, 130, 0.22);
+
+  /* Platform Preview Subtle Tints */
+  --xhs-tint: #fff5f6;
+  --xhs-border: rgba(181, 40, 61, 0.18);
+  --xhs-ink: #b5283d;
+
+  --tb-tint: #fff7f0;
+  --tb-border: rgba(171, 68, 13, 0.18);
+  --tb-ink: #ab440d;
+
+  --wx-tint: #f1f9f4;
+  --wx-border: rgba(22, 121, 79, 0.18);
+  --wx-ink: #16794f;
+
+  /* Typography */
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, ui-monospace, monospace;
+
+  /* Fixed Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md: 0.9375rem;    /* 15px */
+  --text-lg: 1.0625rem;    /* 17px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(26, 25, 23, 0.04);
+  --shadow-card: 0 2px 14px rgba(26, 25, 23, 0.05), 0 1px 2px rgba(26, 25, 23, 0.03);
+  --shadow-float: 0 14px 40px -10px rgba(26, 25, 23, 0.11), 0 2px 8px rgba(26, 25, 23, 0.04);
+  --shadow-drawer: -12px 0 36px -8px rgba(26, 25, 23, 0.14);
+  --backdrop: rgba(26, 25, 23, 0.32);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}

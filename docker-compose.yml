@@ -1,0 +1,78 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: merchflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-merchflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-merchflow_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-merchflow}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-merchflow} -d ${POSTGRES_DB:-merchflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: merchflow-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-merchflow}:${POSTGRES_PASSWORD:-merchflow_pass}@postgres:5432/${POSTGRES_DB:-merchflow}
+      EXPORT_DIR: /app/data/exports
+      UPLOAD_DIR: /app/data/uploads
+      PRIMARY_LLM_PROVIDER: ${PRIMARY_LLM_PROVIDER:-deepseek}
+      PRIMARY_LLM_BASE_URL: ${PRIMARY_LLM_BASE_URL:-https://api.deepseek.com}
+      PRIMARY_LLM_API_KEY: ${PRIMARY_LLM_API_KEY:-}
+      PRIMARY_LLM_MODEL: ${PRIMARY_LLM_MODEL:-deepseek-flash}
+      PRIMARY_FAST_MODEL: ${PRIMARY_FAST_MODEL:-deepseek-flash}
+      PRIMARY_VISION_MODEL: ${PRIMARY_VISION_MODEL:-deepseek-flash}
+      VISION_LLM_BASE_URL: ${VISION_LLM_BASE_URL:-}
+      VISION_LLM_API_KEY: ${VISION_LLM_API_KEY:-}
+      FALLBACK_LLM_PROVIDER: ${FALLBACK_LLM_PROVIDER:-qwen}
+      FALLBACK_LLM_BASE_URL: ${FALLBACK_LLM_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      FALLBACK_LLM_API_KEY: ${FALLBACK_LLM_API_KEY:-}
+      FALLBACK_LLM_MODEL: ${FALLBACK_LLM_MODEL:-qwen-plus}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://api.siliconflow.cn/v1}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      MAX_AUDIT_ROUNDS: ${MAX_AUDIT_ROUNDS:-2}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60.0}
+      FORCE_MOCK_LLM: ${FORCE_MOCK_LLM:-false}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_data:/app/data
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: merchflow-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:
+  backend_data:
