@@ -1,4 +1,4 @@
-"""Hybrid RAG knowledge service (dense vector cosine + character n-gram keyword overlap)."""
+"""Hybrid RAG knowledge service (dense vector cosine + character n-gram overlap via RRF)."""
 
 from __future__ import annotations
 
@@ -22,6 +22,8 @@ from app.schemas.dto import (
 )
 
 _EMBED_DIM = 256
+_RRF_K = 60
+_RRF_MAX_RAW = 2.0 / (_RRF_K + 1)
 
 
 def _normalize_vector(vec: list[float]) -> list[float]:
@@ -271,7 +273,7 @@ async def search_knowledge(
     top_k: int = 5,
     categories: list[str] | None = None,
 ) -> list[KnowledgeChunkMatchDTO]:
-    """Hybrid search combining dense cosine similarity and character n-gram overlap."""
+    """Hybrid search combining dense cosine similarity and character n-gram overlap via RRF (k=60)."""
     stmt = (
         select(KnowledgeChunk, KnowledgeDoc)
         .join(KnowledgeDoc, KnowledgeChunk.doc_id == KnowledgeDoc.id)
@@ -285,7 +287,7 @@ async def search_knowledge(
         return []
 
     query_vec = await _embed_text(query)
-    scored: list[KnowledgeChunkMatchDTO] = []
+    candidates: list[tuple[KnowledgeChunk, KnowledgeDoc, float, float, list[str]]] = []
     for chunk, doc in rows:
         chunk_vec = list(chunk.embedding_json or [])
         if len(chunk_vec) != len(query_vec):
@@ -295,10 +297,21 @@ async def search_knowledge(
         else:
             dense = _cosine_similarity(query_vec, chunk_vec)
 
-        kw = _keyword_overlap_score(
-            query, chunk.content, doc.title, list(doc.tags_json or [])
-        )
-        hybrid = round(0.60 * dense + 0.40 * kw, 4)
+        tags = list(doc.tags_json or [])
+        kw = _keyword_overlap_score(query, chunk.content, doc.title, tags)
+        candidates.append((chunk, doc, dense, kw, tags))
+
+    dense_ranked = sorted(candidates, key=lambda item: (-item[2], item[0].id))
+    kw_ranked = sorted(candidates, key=lambda item: (-item[3], item[0].id))
+    dense_ranks = {item[0].id: rank for rank, item in enumerate(dense_ranked, start=1)}
+    kw_ranks = {item[0].id: rank for rank, item in enumerate(kw_ranked, start=1)}
+
+    scored: list[KnowledgeChunkMatchDTO] = []
+    for chunk, doc, dense, kw, tags in candidates:
+        rank_dense = dense_ranks[chunk.id]
+        rank_kw = kw_ranks[chunk.id]
+        raw_rrf = 1.0 / (_RRF_K + rank_dense) + 1.0 / (_RRF_K + rank_kw)
+        hybrid = round(min(1.0, raw_rrf / _RRF_MAX_RAW), 4)
         scored.append(
             KnowledgeChunkMatchDTO(
                 chunk_id=chunk.id,
@@ -309,9 +322,9 @@ async def search_knowledge(
                 score=hybrid,
                 dense_score=round(dense, 4),
                 keyword_score=round(kw, 4),
-                tags=list(doc.tags_json or []),
+                tags=tags,
             )
         )
 
-    scored.sort(key=lambda item: item.score, reverse=True)
+    scored.sort(key=lambda item: (-item.score, item.chunk_id))
     return scored[:top_k]

@@ -2,7 +2,7 @@
 
 **面向电商运营与内容团队的 Agentic Workflow 智能营销文案工作流平台**
 
-MerchFlow 基于 **FastAPI + LangGraph + Vue 3 + pgvector/SQLite** 构建，将**多模态商品识图**、商品抓取（含 SSRF 多跳防护）、混合 RAG 知识检索、卖点提炼、多平台并行文案生成（支持 5 种爆款风格）、广告法合规自检闭环（Evaluator-Optimizer）、人工断点审批与单平台局部重跑（HITL）、通用 OpenAI 兼容运行时模型配置、以及全链路 Token/成本可观测性整合于零侧栏 Editorial Artifacts Studio 工作台。
+MerchFlow 基于 **FastAPI + LangGraph + Vue 3 + SQLite / PostgreSQL（可选 pgvector 扩展）** 构建，将**多模态商品识图**、商品抓取（含 SSRF 多跳防护）、混合 RAG 知识检索、卖点提炼、多平台并行文案生成（支持 5 种爆款风格）、广告法合规自检闭环（Evaluator-Optimizer）、人工断点审批与单平台局部重跑（HITL）、通用 OpenAI 兼容运行时模型配置、以及全链路 Token/成本可观测性整合于零侧栏 Editorial Artifacts Studio 工作台。
 
 ---
 
@@ -15,7 +15,7 @@ MerchFlow 基于 **FastAPI + LangGraph + Vue 3 + pgvector/SQLite** 构建，将*
 - **Evaluator-Optimizer 合规自纠错闭环**：`audit` 节点结合《广告法》违禁词规则引擎与 LLM 质量评分，违规时自动带修改建议打回 `copywrite` 重写（最多 `MAX_AUDIT_ROUNDS` 轮），无需人工介入即可自动消除绝对化用语。
 - **Human-in-the-Loop (HITL) 断点与局部重跑**：
   - 支持在 `WAITING_REVIEW` 断点修改单平台文案、**仅重跑指定平台（`rerun_platform`）**（跳过上游 `analyze` 并完整保留未改动平台成果），或修改核心卖点触发下游 `TaskNodeRun` 标记 **`STALE`** 并级联重跑（`rerun_from_analyze`）。
-- **混合 RAG 知识溯源**：支持向量余弦相似度（PostgreSQL `pgvector` / 本地 256 维 `blake2b` 降级向量，权重 `0.60`）+ 字符 1/2/3-gram 与标签重叠打分（权重 `0.40`），生成文案全程附带品牌规范、违禁规则与高转化范例引用溯源。
+- **混合 RAG 知识溯源（RRF 重排）**：将稠密向量余弦相似度（向量统一存储于 `knowledge_chunks.embedding_json`，支持外部 Embedding API 或本地 256 维 `blake2b` 降级向量，PostgreSQL 下可选启用 `vector` 扩展）与字符 1/2/3-gram 及标签词法打分两路独立排序，通过 **Reciprocal Rank Fusion（RRF，`k=60`，按 `2/61` 归一化至 `[0, 1]`）** 融合重排，生成文案全程附带品牌规范、违禁规则与高转化范例引用溯源。
 - **通用 OpenAI 兼容运行时模型配置与容灾路由**：
   - 前端右上角抽屉（`/api/v1/settings/llm/*`）支持对接任意 OpenAI 兼容网关、自动拉取 `/models` 并识别 `vision` / `text` 能力标签、独立分配 `primary_llm_model`（默认 `deepseek-flash`）/ `primary_fast_model` / `primary_vision_model`（及可选独立视觉接口），配置持久化至 `app_settings` 表并支持重启热加载与脱敏回显。
   - `LLMRouter` 支持主模型超时/429/5xx 时自动故障转移至备选模型（如 Qwen），无 Key 或开启 `FORCE_MOCK_LLM` 时切换至确定性 Mock 引擎。
@@ -68,7 +68,7 @@ flowchart TB
 | :--- | :--- |
 | **后端框架** | Python 3.12+, FastAPI, Pydantic v2, Uvicorn, sse-starlette |
 | **工作流引擎** | LangGraph (`StateGraph`, `interrupt`, `Command`), `AsyncSqliteSaver`, `AsyncPostgresSaver` |
-| **数据与向量存储** | SQLAlchemy 2.0 (Async), Alembic, SQLite (`aiosqlite`) / PostgreSQL 16 + `pgvector` (`asyncpg`) |
+| **数据与向量存储** | SQLAlchemy 2.0 (Async), Alembic, SQLite (`aiosqlite`) / PostgreSQL 16（`asyncpg`，可选启用 `vector` 扩展）；切片向量统一存储于 `embedding_json` |
 | **LLM 与检索** | OpenAI-compatible HTTP (`httpx`), DeepSeek (`deepseek-flash` 默认) / Qwen / 任意兼容网关故障转移, SiliconFlow `BAAI/bge-m3` |
 | **安全与导出** | 自研多跳 `ssrf_guard`, Magic-Byte 图片校验, BeautifulSoup4, `openpyxl` (4-Sheet `.xlsx` + 公式转义) & Markdown |
 | **前端界面** | Vue 3, Vite, Pinia, Axios, EventSource (SSE), 自研极简 Editorial Artifacts Studio 原语 (`tokens.css` 零第三方 UI 库) |
@@ -107,9 +107,9 @@ docker compose up -d --build
 
 ---
 
-## 10 商品端到端基准评测（实测数据）
+## 10 商品端到端基准评测（`mock_llm` 可复现基线）
 
-使用 [`scripts/eval_benchmark.py`](scripts/eval_benchmark.py) 在隔离临时数据库（`/tmp/merchflow_delivery_bench.db`）中运行全部 **10 个内置商品样本**（`BUILTIN_SAMPLES`）通过真实编译的 LangGraph 工作流（`mock_llm` 模式，`deepseek-flash` 定价模型，可复现）：
+使用 [`scripts/eval_benchmark.py`](scripts/eval_benchmark.py) 在隔离临时数据库（`/tmp/merchflow_delivery_bench.db`）中运行全部 **10 个内置商品样本**（`BUILTIN_SAMPLES`）通过真实编译的 LangGraph 工作流（**`mock_llm` 可复现基线模式**，按 `deepseek-flash` 定价模型估算成本）：
 
 - **Scenario A（Baseline：全量重跑 + 缓存关闭）**：首轮运行 `["xiaohongshu", "taobao", "wechat"]`，随后模拟人工审校微调小红书文案，以 `use_cache=False` 从头全量重跑整条工作流。
 - **Scenario B（Optimized：`rerun_platform` 单平台局部重跑 + 节点缓存开启）**：首轮以 `use_cache=True` 运行，随后通过 HITL `rerun_platform` 仅重跑 `xiaohongshu`（附带 `review_feedback`）。**本轮优化收益（29.02% Token 节省、30.77% 成本下降）来源于 `rerun_platform` 跳过上游 `ingest`/`rag_retrieve`/`analyze` 节点并完整保留未修改平台（`taobao`、`wechat`）产物**；由于局部重跑注入了新的 `review_feedback` 改变了 `copywrite` 缓存键，`Cache Hits (Opt) = 0`（而跨任务相同输入场景仍可命中 `node_cache` 实现 0 Token 复用）。

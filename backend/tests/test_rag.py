@@ -5,9 +5,12 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from sqlalchemy import update
 
 import app.db.session as db_session
+from app.models.entities import KnowledgeChunk, KnowledgeDoc
 from app.schemas.dto import KnowledgeDocCreate
+import app.services.rag_service as rag_service
 from app.services.rag_service import (
     add_knowledge_doc,
     delete_knowledge_doc,
@@ -94,3 +97,135 @@ async def test_search_knowledge_returns_relevant_topk(isolated_env: Path) -> Non
         assert len(example_hits) >= 1
         assert all(h.category == "high_conv_example" for h in example_hits)
         assert any("小红书" in h.doc_title for h in example_hits)
+
+
+@pytest.mark.asyncio
+async def test_search_knowledge_rrf_rank_fusion_and_normalization(
+    isolated_env: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async with db_session.async_session_maker() as session:
+        # Isolate RRF test corpus from seeded knowledge docs
+        await session.execute(update(KnowledgeDoc).values(is_active=False))
+
+        # 4 synthetic chunks where linear 0.60*dense + 0.40*kw would prefer chunk-dense (0.614)
+        # over chunk-both (0.60), whereas true RRF (k=60) ranks chunk-both (rank 2 + rank 2)
+        # strictly ahead of single-signal chunks (rank 1 + rank 4).
+        specs = [
+            ("doc-both", "chunk-both", "Balanced Both", 0.60, 0.60),
+            ("doc-dense", "chunk-dense", "Dense Specialist", 0.99, 0.05),
+            ("doc-kw", "chunk-kw", "Keyword Specialist", 0.05, 0.99),
+            ("doc-weak", "chunk-weak", "Weak Baseline", 0.20, 0.20),
+        ]
+        for idx, (doc_id, chunk_id, title, _d, _k) in enumerate(specs):
+            session.add(
+                KnowledgeDoc(
+                    id=doc_id,
+                    title=title,
+                    category="brand_guideline",
+                    content=title,
+                    tags_json=["rrf"],
+                    is_active=True,
+                )
+            )
+            session.add(
+                KnowledgeChunk(
+                    id=chunk_id,
+                    doc_id=doc_id,
+                    chunk_index=0,
+                    category="brand_guideline",
+                    content=title,
+                    embedding_json=[1.0 if i == idx else 0.0 for i in range(256)],
+                )
+            )
+        await session.commit()
+
+        async def _fake_embed(_text: str) -> list[float]:
+            return [1.0] + [0.0] * 255
+
+        dense_by_vec = {
+            tuple([1.0 if i == idx else 0.0 for i in range(256)]): d
+            for idx, (_doc_id, _chunk_id, _title, d, _k) in enumerate(specs)
+        }
+        kw_by_title = {title: k for _doc_id, _chunk_id, title, _d, k in specs}
+
+        monkeypatch.setattr(rag_service, "_embed_text", _fake_embed)
+        monkeypatch.setattr(
+            rag_service,
+            "_cosine_similarity",
+            lambda _q, c: dense_by_vec[tuple(c)],
+        )
+        monkeypatch.setattr(
+            rag_service,
+            "_keyword_overlap_score",
+            lambda _q, _content, title, _tags: kw_by_title[title],
+        )
+
+        hits = await search_knowledge(session, query="test rrf", top_k=4)
+        assert [h.chunk_id for h in hits] == [
+            "chunk-both",
+            "chunk-dense",
+            "chunk-kw",
+            "chunk-weak",
+        ]
+        assert all(0.0 < h.score <= 1.0 for h in hits)
+
+        expected_scores = {
+            "chunk-both": round(((1.0 / 62.0) + (1.0 / 62.0)) / (2.0 / 61.0), 4),
+            "chunk-dense": round(((1.0 / 61.0) + (1.0 / 64.0)) / (2.0 / 61.0), 4),
+            "chunk-kw": round(((1.0 / 64.0) + (1.0 / 61.0)) / (2.0 / 61.0), 4),
+            "chunk-weak": round(((1.0 / 63.0) + (1.0 / 63.0)) / (2.0 / 61.0), 4),
+        }
+        for hit in hits:
+            assert hit.score == expected_scores[hit.chunk_id]
+        assert hits[0].dense_score == 0.6
+        assert hits[0].keyword_score == 0.6
+
+
+@pytest.mark.asyncio
+async def test_search_knowledge_rrf_tie_break_and_top_rank_normalization(
+    isolated_env: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async with db_session.async_session_maker() as session:
+        await session.execute(update(KnowledgeDoc).values(is_active=False))
+
+        for doc_id, chunk_id, title in (
+            ("doc-tie-b", "chunk-tie-b", "Tie B"),
+            ("doc-tie-a", "chunk-tie-a", "Tie A"),
+        ):
+            session.add(
+                KnowledgeDoc(
+                    id=doc_id,
+                    title=title,
+                    category="brand_guideline",
+                    content=title,
+                    tags_json=[],
+                    is_active=True,
+                )
+            )
+            session.add(
+                KnowledgeChunk(
+                    id=chunk_id,
+                    doc_id=doc_id,
+                    chunk_index=0,
+                    category="brand_guideline",
+                    content=title,
+                    embedding_json=[1.0] + [0.0] * 255,
+                )
+            )
+        await session.commit()
+
+        async def _fake_embed(_text: str) -> list[float]:
+            return [1.0] + [0.0] * 255
+
+        monkeypatch.setattr(rag_service, "_embed_text", _fake_embed)
+        monkeypatch.setattr(rag_service, "_cosine_similarity", lambda _q, _c: 0.5)
+        monkeypatch.setattr(
+            rag_service, "_keyword_overlap_score", lambda _q, _c, _t, _tags: 0.5
+        )
+
+        hits = await search_knowledge(session, query="tie", top_k=2)
+        assert [h.chunk_id for h in hits] == ["chunk-tie-a", "chunk-tie-b"]
+        assert hits[0].score == 1.0
+        assert hits[1].score == round((2.0 / 62.0) / (2.0 / 61.0), 4)

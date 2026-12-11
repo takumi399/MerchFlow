@@ -16,7 +16,7 @@ flowchart LR
     LG --> CP["Checkpointer (AsyncSqliteSaver / AsyncPostgresSaver)"]
     LG --> DB["SQLAlchemy Async (tasks / task_node_runs / node_cache / knowledge_docs / task_events / task_exports / app_settings)"]
     LG --> LLM["LLMRouter (Text/Fast/Vision 分级路由 -> Fallback -> Mock)"]
-    LG --> RAG["Hybrid RAG Service (Vector Cosine + Char N-Gram)"]
+    LG --> RAG["Hybrid RAG Service (Vector Cosine + Char N-Gram, RRF k=60)"]
     LG --> SSRF["SSRF Guard (Multi-hop Redirect + IP Validation)"]
     LG --> EXP["Export Service (.xlsx 4-Sheet + .md)"]
 ```
@@ -99,7 +99,7 @@ stateDiagram-v2
   - `high_conv_example`：分平台高转化文案结构模板
 - **混合打分检索**：
   - 优先调用外部 Embedding API（如 SiliconFlow `BAAI/bge-m3`）生成稠密向量；在无 Key 或本地离线环境下平滑降级为确定性 256 维本地哈希语义向量（`blake2b` 字符 n-gram + 词元投影）。
-  - 在 PostgreSQL 部署下启用 `pgvector` 扩展，同时在应用层统一通过余弦相似度（`0.60` 权重）与字符 1/2/3-gram 及标签加权重叠分（`0.40` 权重）进行混合排序，确保 PostgreSQL 与 SQLite 环境行为一致。
+  - 切片向量统一存储于 `knowledge_chunks.embedding_json`（PostgreSQL 部署下 `init_db.py` 自动执行 `CREATE EXTENSION IF NOT EXISTS vector` 以支持可选 `vector` 扩展）；检索阶段在应用层将稠密向量余弦相似度与字符 1/2/3-gram 及标签词法得分两路独立排序，再通过 **RRF（Reciprocal Rank Fusion，`k=60`，按 `2/61` 归一化至 `[0, 1]`）** 融合重排，确保 PostgreSQL 与 SQLite 环境行为完全一致。
 - **引用溯源**：`rag_retrieve` 产出的带分值引用列表（`rag_citations`）传入 `analyze`、`copywrite` 与 `audit`，确保每篇生成文案记录 `citations_used` 并在导出报告与前端抽屉中可溯源核查。
 
 ---

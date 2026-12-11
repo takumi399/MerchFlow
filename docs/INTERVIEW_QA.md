@@ -29,10 +29,10 @@
 ## Q3：混合 RAG 检索是如何兼顾 PostgreSQL `pgvector` 与本地零依赖 SQLite 的？
 
 - **双环境无依赖架构**：
-  - 在 Docker / 生产环境下启用 `pgvector/pgvector:pg16`（`init_db.py` 自动执行 `CREATE EXTENSION IF NOT EXISTS vector`）；在本地开发环境下使用零依赖 SQLite（`aiosqlite`），将切片向量存放在 `knowledge_chunks.embedding_json`。
+  - 在 Docker / 生产环境下使用 PostgreSQL 16（`init_db.py` 自动执行 `CREATE EXTENSION IF NOT EXISTS vector` 以支持可选 `vector` 扩展）；在本地开发环境下使用零依赖 SQLite（`aiosqlite`）。两种环境均将切片向量统一存放在 `knowledge_chunks.embedding_json`。
   - Embedding 生成优先请求外部向量接口（默认 SiliconFlow `BAAI/bge-m3`）；当未配置 `EMBEDDING_API_KEY` 或网络不可用时，平滑降级为确定性 **256 维本地哈希语义向量**（`_local_embed` 基于 `blake2b` 将字符 1/2/3-gram 与中英文词元做带符号投影并 L2 归一化）。
-- **混合打分公式（Dense + Lexical）**：
-  - `search_knowledge` 对活跃文档切片计算 **向量余弦相似度（权重 `0.60`）+ 字符 N-gram 与标签加权重叠分（权重 `0.40`）**。这样既能召回语义相近的品牌调性描述，又能精确匹配“316L”“玻尿酸”“全网最低”等专有名词与法规违禁词。
+- **混合打分公式（Dense + Lexical RRF）**：
+  - `search_knowledge` 对活跃文档切片分别按 **向量余弦相似度** 与 **字符 N-gram 及标签加权重叠分** 两路独立排序（`chunk.id` 升序打破平局），再采用 **Reciprocal Rank Fusion（RRF，`k=60`，`raw = 1/(60+rank_dense) + 1/(60+rank_kw)`，除以 `2/61` 归一化至 `[0, 1]`）** 融合重排。这样既能召回语义相近的品牌调性描述，又能精确匹配“316L”“玻尿酸”“全网最低”等专有名词与法规违禁词。
   - 所有检索片段携带 `doc_id`、`doc_title`、`category` 与分值注入 `analyze`/`copywrite`/`audit` 上下文，最终写入每条文案的 `citations_used` 与导出报告第 4 工作表，实现端到端可溯源（Citation Grounding）。
 
 ---
