@@ -10,6 +10,8 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 
+from app.config import settings
+
 ResolverFn = Callable[[str, int], Awaitable[list[str]]]
 
 _BLOCKED_HOSTNAMES = {
@@ -165,14 +167,20 @@ async def safe_fetch_html(
     max_redirects: int = 5,
     client: httpx.AsyncClient | None = None,
     resolver: ResolverFn | None = None,
+    allow_tun_fake_ip: bool | None = None,
 ) -> tuple[str, str]:
     """Fetch HTML from a URL safely, validating the initial URL and every redirect hop.
 
     Returns:
         Tuple of `(final_url, html_text)`.
     """
+    tun_allowed = (
+        settings.ssrf_allow_tun_fake_ip
+        if allow_tun_fake_ip is None
+        else allow_tun_fake_ip
+    )
     current_url = await validate_url_safe(
-        url, resolver=resolver, allow_tun_fake_ip=True
+        url, resolver=resolver, allow_tun_fake_ip=tun_allowed
     )
 
     owns_client = client is None
@@ -192,7 +200,7 @@ async def safe_fetch_html(
     try:
         for _ in range(max_redirects + 1):
             current_url = await validate_url_safe(
-                current_url, resolver=resolver, allow_tun_fake_ip=True
+                current_url, resolver=resolver, allow_tun_fake_ip=tun_allowed
             )
             async with client.stream(
                 "GET", current_url, follow_redirects=False
@@ -203,7 +211,7 @@ async def safe_fetch_html(
                         raise SSRFBlockedError("Redirect response missing Location header")
                     next_url = urljoin(current_url, location)
                     current_url = await validate_url_safe(
-                        next_url, resolver=resolver, allow_tun_fake_ip=True
+                        next_url, resolver=resolver, allow_tun_fake_ip=tun_allowed
                     )
                     continue
 

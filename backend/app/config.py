@@ -39,5 +39,13 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 60.0
     force_mock_llm: bool = False
 
+    ssrf_allow_tun_fake_ip: bool = False
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
+    ]
+
 
 settings = Settings()

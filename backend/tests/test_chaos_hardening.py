@@ -280,7 +280,8 @@ async def test_ssrf_blocks_decimal_hex_octal_shorthand_and_allows_tun_domain(
         with pytest.raises(SSRFBlockedError):
             await validate_url_safe(bad_ip_url, allow_tun_fake_ip=True)
 
-    # safe_fetch_html allows genuine non-literal domain resolving to Clash TUN fake-ip 198.18.0.x
+    # safe_fetch_html blocks TUN fake-ip 198.18.0.x by default (ssrf_allow_tun_fake_ip=False),
+    # and allows genuine non-literal domains resolving to it only when ssrf_allow_tun_fake_ip=True.
     async def _tun_dns(hostname: str, _port: int) -> list[str]:
         if hostname == "example.com":
             return ["198.18.0.55"]
@@ -292,9 +293,24 @@ async def test_ssrf_blocks_decimal_hex_octal_shorthand_and_allows_tun_domain(
             text="<html><title>TUN Domain Product</title><body>Hello</body></html>",
         )
 
+    assert settings.ssrf_allow_tun_fake_ip is False
     async with httpx.AsyncClient(
         transport=httpx.MockTransport(handler), follow_redirects=False
     ) as client:
+        with pytest.raises(SSRFBlockedError):
+            await safe_fetch_html(
+                "https://example.com/item",
+                client=client,
+                resolver=_tun_dns,
+            )
+
+        monkeypatch.setattr(settings, "ssrf_allow_tun_fake_ip", True)
+        with pytest.raises(SSRFBlockedError):
+            await safe_fetch_html(
+                "http://198.18.0.1/v1",
+                client=client,
+                resolver=_tun_dns,
+            )
         final_url, html = await safe_fetch_html(
             "https://example.com/item",
             client=client,
@@ -304,6 +320,7 @@ async def test_ssrf_blocks_decimal_hex_octal_shorthand_and_allows_tun_domain(
     assert "TUN Domain Product" in html
 
     # Creating a URL task without explicit title uses "网页抓取 · <host>"
+    monkeypatch.setattr(settings, "ssrf_allow_tun_fake_ip", True)
     monkeypatch.setattr(ssrf_guard, "_default_resolver", _tun_dns)
     async with app.router.lifespan_context(app):
         transport = httpx.ASGITransport(app=app)
