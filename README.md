@@ -6,6 +6,32 @@ MerchFlow 基于 **FastAPI + LangGraph + Vue 3 + SQLite / PostgreSQL（可选 pg
 
 ---
 
+## 界面预览
+
+### 创作工作台与人机协同闭环
+
+| 创作台首页（多模态识图 / 5 种爆款风格） | 合规自纠错闭环 & HITL 人工断点审核 |
+| --- | --- |
+| ![创作台首页](docs/images/01-hero-composer.png) | ![合规自纠错与HITL审核](docs/images/02-workbench-hitl.png) |
+
+| 审批归档与多格式交付导出（`.xlsx` / `.md`） | OpenAI 兼容运行时模型配置抽屉 |
+| --- | --- |
+| ![审批归档与多格式导出](docs/images/03-workbench-export.png) | ![运行时模型配置抽屉](docs/images/04-model-settings.png) |
+
+### RAG 知识库与效能观测
+
+| 混合 RAG 营销知识库（RRF 重排检索） | 全链路效能与缓存节省看板 |
+| --- | --- |
+| ![RAG营销知识库](docs/images/05-knowledge-base.png) | ![效能与缓存节省看板](docs/images/06-metrics-dashboard.png) |
+
+### 端到端全流程演示视频
+
+[![MerchFlow 端到端演示视频封面](docs/media/merchflow-demo-cover.png)](docs/media/merchflow-demo.mp4)
+
+> [观看演示视频](docs/media/merchflow-demo.mp4)（约 40 秒，1280×720 H.264，涵盖商品工作流执行、Round 0→Round 1 合规自修正、单平台局部重跑、归档导出、模型配置、RAG 混合检索与效能看板）
+
+---
+
 ## 核心特性
 
 - **Agentic 状态机编排（LangGraph）**：`ingest -> rag_retrieve -> analyze -> copywrite -> audit -> human_review -> export`，基于 `AsyncSqliteSaver` / `AsyncPostgresSaver` 检查点与 `task_node_runs` 解耦实现单一事实来源（Single Source of Truth）。
